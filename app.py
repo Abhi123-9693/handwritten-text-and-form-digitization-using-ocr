@@ -51,35 +51,35 @@ if uploaded_file is not None:
         # Processing pipeline
         commands = [
             [
-                "preprocessing/image_preprocessing.py",
+                [sys.executable, "preprocessing/image_preprocessing.py", "--no-show"],
                 "Image Preprocessing"
             ],
             [
-                "segmentation/field_extraction.py",
+                [sys.executable, "segmentation/field_extraction.py", "--no-show"],
                 "Field Extraction"
             ],
             [
-                "ocr/text_recognition.py",
+                [sys.executable, "ocr/text_recognition.py"],
                 "OCR Recognition"
             ],
             [
-                "cnn_model/predict_digit.py",
+                [sys.executable, "cnn_model/predict_digit.py"],
                 "CNN Digit Recognition"
             ],
             [
-                "validation/field_validation.py",
+                [sys.executable, "validation/field_validation.py"],
                 "Field Validation"
             ]
         ]
 
         success = True
 
-        for script, step_name in commands:
+        for cmd, step_name in commands:
 
             st.write(f"Running: {step_name}")
 
             result = subprocess.run(
-                [sys.executable, script],
+                cmd,
                 capture_output=True,
                 text=True
             )

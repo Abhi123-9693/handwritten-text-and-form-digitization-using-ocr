@@ -1,6 +1,10 @@
 
 import cv2
 import os
+import sys
+import matplotlib
+if "--no-show" in sys.argv:
+    matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 # Step 1: Define input and output paths
@@ -176,7 +180,9 @@ for i, (name, crop) in enumerate(extracted_images):
     plt.axis("off")
 
 plt.tight_layout()
-plt.show()
+if "--no-show" not in sys.argv:
+    plt.show()
+plt.close()
 
 print("Field segmentation completed successfully!")
 print("All extracted fields saved in:", output_folder)

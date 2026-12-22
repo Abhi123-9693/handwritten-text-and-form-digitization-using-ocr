@@ -2,10 +2,14 @@
 import cv2
 import numpy as np
 import os
+import sys
+import matplotlib
+if "--no-show" in sys.argv:
+    matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 # Step 1: Define image paths
-input_path = "dataset/raw_forms/form1.png"
+input_path = "dataset/raw_forms/form_001.png"
 
 output_folder = "dataset/processed_forms"
 os.makedirs(output_folder, exist_ok=True)
@@ -135,4 +139,6 @@ for i in range(5):
     plt.axis("off")
 
 plt.tight_layout()
-plt.show()
+if "--no-show" not in sys.argv:
+    plt.show()
+plt.close()
