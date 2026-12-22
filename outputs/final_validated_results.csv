@@ -1,0 +1,5 @@
+Field,Extracted_Value,Confidence,Validation,Status
+student_name,AKHTGHEI,0.336,Low confidence - verification required,REVIEW
+roll_number,04,0.553,Low confidence - verification required,REVIEW
+marks,60,0.465,Low confidence - verification required,REVIEW
+date,1-2,0.268,Invalid date format,REVIEW

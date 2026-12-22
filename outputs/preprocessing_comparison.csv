@@ -1,0 +1,6 @@
+Technique,Image_Height,Image_Width,Mean_Brightness,Black_Pixel_Percentage
+original,600,1057,193.02,27.21
+grayscale,600,1057,193.02,27.21
+otsu_threshold,600,1057,185.27,27.35
+adaptive_threshold,600,1057,232.78,8.71
+deskewed,600,1057,185.27,27.35
